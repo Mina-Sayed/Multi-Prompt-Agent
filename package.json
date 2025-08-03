@@ -1,0 +1,40 @@
+{
+  "name": "multi-prompt-agent",
+  "version": "1.0.0",
+  "description": "A LiveKit-based conversational agent system with dynamic prompt management",
+  "main": "dist/index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/standalone.ts",
+    "dev:livekit": "tsx watch src/index.ts",
+    "interactive": "tsx src/interactive.ts",
+    "test": "tsx src/test.ts",
+    "test:multi": "tsx src/test.ts --multi",
+    "example": "tsx src/example.ts",
+    "standalone": "tsx src/standalone.ts",
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "livekit",
+    "conversational-ai",
+    "prompt-management",
+    "chatbot",
+    "agent"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.14.0",
+  "dependencies": {
+    "dotenv": "^17.2.1",
+    "livekit-server-sdk": "^2.13.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.1.0",
+    "nodemon": "^3.1.10",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.20.3",
+    "typescript": "^5.9.2"
+  }
+}

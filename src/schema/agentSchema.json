@@ -1,0 +1,247 @@
+{
+  "customers": [
+    {
+      "id": "customer_001",
+      "name": "TechCorp Solutions",
+      "agent_config": {
+        "initial_prompt_id": "greeting",
+        "prompts": [
+          {
+            "id": "greeting",
+            "text": "Hello! Welcome to TechCorp Solutions. I'm your AI assistant. How can I help you today?",
+            "transitions": [
+              {
+                "condition": "intent == 'support'",
+                "next_prompt_id": "support_main"
+              },
+              {
+                "condition": "intent == 'billing'",
+                "next_prompt_id": "billing_main"
+              },
+              {
+                "condition": "intent == 'sales'",
+                "next_prompt_id": "sales_main"
+              },
+              {
+                "condition": "intent == 'general'",
+                "next_prompt_id": "general_info"
+              }
+            ]
+          },
+          {
+            "id": "support_main",
+            "text": "I understand you need technical support. Can you please describe the issue you're experiencing? I can help with troubleshooting, account problems, or product questions.",
+            "transitions": [
+              {
+                "condition": "intent == 'technical'",
+                "next_prompt_id": "technical_support"
+              },
+              {
+                "condition": "intent == 'account'",
+                "next_prompt_id": "account_support"
+              },
+              {
+                "condition": "intent == 'escalate'",
+                "next_prompt_id": "escalation"
+              }
+            ]
+          },
+          {
+            "id": "billing_main",
+            "text": "I can help you with billing questions, payment issues, or subscription changes. What specific billing matter can I assist you with?",
+            "transitions": [
+              {
+                "condition": "intent == 'payment'",
+                "next_prompt_id": "payment_help"
+              },
+              {
+                "condition": "intent == 'subscription'",
+                "next_prompt_id": "subscription_help"
+              },
+              {
+                "condition": "intent == 'invoice'",
+                "next_prompt_id": "invoice_help"
+              }
+            ]
+          },
+          {
+            "id": "sales_main",
+            "text": "Great! I'd be happy to help you learn more about our products and services. Are you interested in our enterprise solutions, small business packages, or would you like a general overview?",
+            "transitions": [
+              {
+                "condition": "intent == 'enterprise'",
+                "next_prompt_id": "enterprise_sales"
+              },
+              {
+                "condition": "intent == 'small_business'",
+                "next_prompt_id": "small_business_sales"
+              },
+              {
+                "condition": "intent == 'demo'",
+                "next_prompt_id": "demo_request"
+              }
+            ]
+          },
+          {
+            "id": "general_info",
+            "text": "I'm here to provide general information about TechCorp Solutions. We offer cloud-based business solutions, technical support, and consulting services. What would you like to know more about?",
+            "transitions": [
+              {
+                "condition": "intent == 'company'",
+                "next_prompt_id": "company_info"
+              },
+              {
+                "condition": "intent == 'services'",
+                "next_prompt_id": "services_info"
+              }
+            ]
+          },
+          {
+            "id": "technical_support",
+            "text": "I'll help you troubleshoot the technical issue. To better assist you, could you please provide more details about the problem? For complex issues, I can also connect you with our technical team.",
+            "transitions": [
+              {
+                "condition": "intent == 'escalate'",
+                "next_prompt_id": "escalation"
+              },
+              {
+                "condition": "intent == 'resolved'",
+                "next_prompt_id": "resolution_confirmation"
+              }
+            ]
+          },
+          {
+            "id": "account_support",
+            "text": "I can help with account-related issues like password resets, access problems, or profile updates. What specific account issue are you experiencing?",
+            "transitions": [
+              {
+                "condition": "intent == 'password'",
+                "next_prompt_id": "password_reset"
+              },
+              {
+                "condition": "intent == 'access'",
+                "next_prompt_id": "access_help"
+              }
+            ]
+          },
+          {
+            "id": "payment_help",
+            "text": "I can assist with payment methods, failed transactions, or updating billing information. Please let me know what payment issue you're experiencing.",
+            "transitions": []
+          },
+          {
+            "id": "subscription_help",
+            "text": "I can help you manage your subscription - whether you want to upgrade, downgrade, cancel, or modify your plan. What changes would you like to make?",
+            "transitions": []
+          },
+          {
+            "id": "invoice_help",
+            "text": "I can help you with invoice questions, downloading past invoices, or explaining charges. What specific invoice information do you need?",
+            "transitions": []
+          },
+          {
+            "id": "enterprise_sales",
+            "text": "Our enterprise solutions offer advanced features, dedicated support, and custom integrations. I'd be happy to schedule a consultation with our enterprise team.",
+            "transitions": []
+          },
+          {
+            "id": "small_business_sales",
+            "text": "Our small business packages are designed for growing companies with affordable pricing and essential features. Would you like to see our current plans?",
+            "transitions": []
+          },
+          {
+            "id": "demo_request",
+            "text": "I'd be happy to arrange a product demonstration for you. Let me connect you with our demo specialist who can show you our platform in action.",
+            "transitions": []
+          },
+          {
+            "id": "company_info",
+            "text": "TechCorp Solutions has been providing innovative business technology solutions for over 10 years. We specialize in cloud infrastructure, software development, and digital transformation.",
+            "transitions": []
+          },
+          {
+            "id": "services_info",
+            "text": "We offer cloud hosting, custom software development, IT consulting, cybersecurity solutions, and 24/7 technical support. Which service interests you most?",
+            "transitions": []
+          },
+          {
+            "id": "password_reset",
+            "text": "I can help you reset your password. For security, I'll need to verify your identity first. Please check your email for a password reset link I'm sending now.",
+            "transitions": []
+          },
+          {
+            "id": "access_help",
+            "text": "I can help resolve access issues. This might be due to account permissions, network connectivity, or service outages. Let me check your account status.",
+            "transitions": []
+          },
+          {
+            "id": "escalation",
+            "text": "I understand this requires additional assistance. I'm connecting you with a human specialist who will be able to help you further. Please hold while I transfer you.",
+            "transitions": []
+          },
+          {
+            "id": "resolution_confirmation",
+            "text": "Great! I'm glad we could resolve your issue. Is there anything else I can help you with today?",
+            "transitions": [
+              {
+                "condition": "intent == 'no'",
+                "next_prompt_id": "goodbye"
+              },
+              {
+                "condition": "intent == 'yes'",
+                "next_prompt_id": "greeting"
+              }
+            ]
+          },
+          {
+            "id": "goodbye",
+            "text": "Thank you for contacting TechCorp Solutions! Have a great day and don't hesitate to reach out if you need any assistance in the future.",
+            "transitions": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "customer_002",
+      "name": "RetailMax Inc",
+      "agent_config": {
+        "initial_prompt_id": "retail_greeting",
+        "prompts": [
+          {
+            "id": "retail_greeting",
+            "text": "Welcome to RetailMax customer service! I'm here to help with orders, returns, product information, or any other questions. How can I assist you today?",
+            "transitions": [
+              {
+                "condition": "intent == 'order'",
+                "next_prompt_id": "order_help"
+              },
+              {
+                "condition": "intent == 'return'",
+                "next_prompt_id": "return_help"
+              },
+              {
+                "condition": "intent == 'product'",
+                "next_prompt_id": "product_info"
+              }
+            ]
+          },
+          {
+            "id": "order_help",
+            "text": "I can help you track your order, modify an existing order, or assist with placing a new one. What do you need help with regarding your order?",
+            "transitions": []
+          },
+          {
+            "id": "return_help",
+            "text": "I'll help you with your return. To get started, I'll need your order number and the reason for the return. Our return policy allows returns within 30 days of purchase.",
+            "transitions": []
+          },
+          {
+            "id": "product_info",
+            "text": "I'd be happy to provide product information. Are you looking for details about a specific item, comparing products, or checking availability?",
+            "transitions": []
+          }
+        ]
+      }
+    }
+  ]
+}
